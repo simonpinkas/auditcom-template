@@ -3,25 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>FC</title>
     <link rel="stylesheet" href="css/style.css">
     <script src="src/main.js" type="module" defer></script>
 
 </head>
 <body>
-    <!-- data-bind-global="count" : Affiche le nombre total de rapports (métadonnées globales) -->
-    <h1 data-bind-global="count"></h1>
+ <!-- ...existing code... -->
+  <header id="hero">
+    <div class="hero-overlay">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>LES CLUBS ROMANDS<br>TIENNENT-ILS LE RYTHME<br>DIGITAL EN 2026 ?</h1>
+          <p class="lead">Accéder à une vision globale, chiffrée et stratégique du football en Suisse romande.</p>
+
+          <div class="hero-actions">
+            <a class="download-btn" href="#downloadForm" aria-label="Télécharger le rapport">
+              <span class="icon" aria-hidden="true">
+                <!-- Icône fleche -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v12" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11l4 4 4-4" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21H3" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="text">DOWNLOAD</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Ballon décoratif en haut à droite -->
+        <img class="foot" src="./img/ballon.svg" alt="ballon de foot">
+      </div>
+    </div>
+
+    <img class="hero-image" src="./img/gazon.jpg" alt="Gazon du stade">
+
+    <!-- ticker full width en bas du header -->
+    <div class="ticker" aria-label="Liste des clubs en défilement">
+      <div class="ticker__move" aria-hidden="true">
+        <span class="ticker__item">CS Chênois / CS Romantois / Étoile Carouge / FC Ajoie-Monterri / FC Amical St-Prex / FC Bassecourt / FC Bulle / FC Dardania Lausanne / FC Echallens / FC Grand-Saconnex / FC Kosovo / FC La Chaux-de-Fonds / FC La Sarraz-Éclépens / FC Martigny-Sports / FC Monthey / FC Saint-Blaise / FC Sion / FC Stade Lausanne Ouchy / FC Stade Nyonnais / FC Stade-Payerne / FC Biel-Bienne 1896 / Lancy FC / Meyrin FC / Neuchâtel Xamax FCS / Sports-Réunis Delémont / Terre-Sainte / Vevey-Sports / Yverdon Sport FC&nbsp;•&nbsp;</span>
+        <
+      </div>
+    </div>
+  </header>
+<!-- ...existing code... -->
+
+  <main class="container">
+
     
-    <!-- id="teamList" : Conteneur où seront ajoutés dynamiquement les éléments de l'équipe. Le nom de cet ID ne doit pas être modifié. -->
-    <section id="teamList">
+
+    <section class="intro">
+      <h2>Pourquoi télécharger le rapport complet ?</h2>
+      <p>Cette synthèse présente les principaux chiffres et tendances. Le rapport complet contient des analyses détaillées club par club, des tableaux comparatifs, des forces / faiblesses individualisées et des recommandations stratégiques.</p>
+
+      <ul class="highlights">
+        <li><strong>100 %</strong> disposent d’un site web et d’un compte Facebook/Instagram</li>
+        <li><strong>80 %</strong> n’ont pas de newsletter ni CRM structuré</li>
+        <li><strong>&lt; 25 %</strong> emploient un·e communicant·e rémunéré·e</li>
+      </ul>
     </section>
 
-    <!-- id="messageContainer" : Conteneur pour afficher les messages de succès ou d'erreur. Le nom de cet ID ne doit pas être modifié. -->
-    <div id="messageContainer"></div>
+    <section id="teamList" aria-label="Liste des rapports"></section>
 
-    <!-- id="downloadForm" : Formulaire pour télécharger le PDF. Le nom de cet ID ne doit pas être modifié. -->
-    <form id="downloadForm">
-    </form>
+    
 
+     <section id="download" class="download-section">
+      <h2>Téléchargez le rapport complet</h2>
+ 
+      <form id="downloadForm" class="form-card" aria-label="Formulaire de téléchargement">
+        <div class="form-row">
+          <input type="text" name="lastName" placeholder="Nom" required>
+          <input type="text" name="firstName" placeholder="Prénom" required>
+        </div>
+ 
+        <input type="email" name="email" placeholder="Email" required>
+ 
+        <label class="checkbox">
+          <input type="checkbox" name="newsletterAgreement" id="consent">
+          <span>J'accepte de recevoir la newsletter</span>
+        </label>
+ 
+        <p class="small muted">Le rapport sera téléchargé automatiquement après soumission.</p>
+ 
+        <button type="submit" class="primary">Télécharger le rapport</button>
+      </form>
+ 
+      <div id="messageContainer" aria-live="polite"></div>
+    </section>
+  </main>
+ 
+  <footer class="site-footer">
+    <div class="container">
+      <div class="contact">
+        <p>Contact</p>
+        <p><a href="mailto:rui.monnard@heig-vd.ch">rui.monnard@heig-vd.ch</a> · 079 556 78 90</p>
+        <p><a href="mailto:laura.fabbri@heig-vd.ch">laura.fabbri@heig-vd.ch</a> · 079 887 90 90</p>
+      </div>
+      <p class="copyright">© 2026 Laura Fabbri &amp; Rui Monnard</p>
+    </div>
+  </footer>
 </body>
 </html>
