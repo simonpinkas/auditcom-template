@@ -1,27 +1,233 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description"
+        content="Analyse digitale des clubs romands : chiffres clés, insights et rapport complet à télécharger.">
+
+    <meta property="og:title" content="AuditCom — Présence digitale des clubs romands">
+    <meta property="og:description" content="Découvrez les chiffres clés et téléchargez le rapport complet.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lucasmartinsl45.github.io/AuditCom-template/">
+    <meta property="og:image" content="https://lucasmartinsl45.github.io/AuditCom-template/images_siteweb/og-image.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analyse digitale des clubs romands
+    </title>
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- JS principal -->
     <script src="src/main.js" type="module" defer></script>
-
 </head>
+
 <body>
-    <!-- data-bind-global="count" : Affiche le nombre total de rapports (métadonnées globales) -->
-    <h1 data-bind-global="count"></h1>
-    
-    <!-- id="teamList" : Conteneur où seront ajoutés dynamiquement les éléments de l'équipe. Le nom de cet ID ne doit pas être modifié. -->
-    <section id="teamList">
-    </section>
 
-    <!-- id="messageContainer" : Conteneur pour afficher les messages de succès ou d'erreur. Le nom de cet ID ne doit pas être modifié. -->
-    <div id="messageContainer"></div>
+    <!-- HERO -->
+    <header class="hero">
+        <h1 class="brand hero-exit">Derrière chaque victoire, une stratégie digitale</h1>
+        <img src="images_siteweb/carlos-torres-oOt9hf8XGEQ-unsplash.png" alt="Illustration AuditCom"
+            class="hero-illustration" />
+        <h2>Découvrez les leviers numériques qui transforment les clubs romands.</h2>
+    </header>
 
-    <!-- id="downloadForm" : Formulaire pour télécharger le PDF. Le nom de cet ID ne doit pas être modifié. -->
-    <form id="downloadForm">
-    </form>
+    <main>
+
+        <!-- INTRO -->
+        <section class="block-text">
+
+            <!-- Ligne 1 : texte seul -->
+            <div class="row">
+                <div class="row reveal-up">
+                    <div class="text-gauche reveal-up">
+                        <h2>28 clubs analysés</h2>
+                        <p>
+                            À l’ère du digital, l’engagement des supporters et la visibilité des partenaires se jouent
+                            en ligne.
+                            L’analyse de l’écosystème numérique n’est plus optionnelle : c’est un levier stratégique
+                            pour
+                            assurer la pérennité financière des clubs. Notre audit examine la performance digitale de
+                            plus
+                            de 30 clubs suisses, en comparant leurs pratiques aux standards du marketing sportif...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ligne 2 : image + texte alignés -->
+            <div class="row">
+                <img src="images_siteweb/joueur03.jpeg" alt="joueur03" class="block-illustration">
+                <div class="text-droite">
+                    <h2>Dans ce rapport</h2>
+                    <p>
+                        Écosystème digital - Storytelling - Conversion - Engagement - Monétisation - Phygital - SEO -
+                        Responsive - Accessibilité - Performance - Super League - Pyramide du football - Ancrage
+                        régional - Swiss Football League - Méta-étude
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LOGOS -->
+        <section class="teams">
+            <h2 class="centered-title">Analyses disponibles pour <span data-bind-global="count"></span> clubs</h2>
+            <div class="team-slider-wrapper">
+                <section id="teamList" class="team-slider"></section>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <img src="images_siteweb/og-image.png" alt="Fond CTA" class="cta-background">
+            <a href="#downloadForm" class="cta-button">Télécharger le rapport</a>
+        </section>
+
+        <!-- STATS 1 -->
+        <section class="stats-visual">
+            <h2 class="centered-title">Chiffres les plus impactants des réseaux sociaux</h2>
+            <div class="stats-placeholder">
+                <img class="chiffres-illustration" src="images_siteweb/image_réseaux.jpeg" alt="statistique_réseaux">
+            </div>
+        </section>
+
+        <!-- BLOCKS IMAGES + TEXTE -->
+        <section class="block-text">
+
+            <!-- Ligne 1 -->
+            <div class="row">
+                <img src="images_siteweb/10a58370-e729-4330-a4be-64feeb66d482 2.png" alt="2 joueur fond bleu"
+                    class="block-illustration">
+                <div class="text-gauche">
+                    <h2>450 millions</h2>
+                    <p>De francs suisses pour la construction de son nouveau stade à l'horizon 2030, pour le FC Sion
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ligne 2 -->
+            <div class="row reverse">
+                <div class="text-droite">
+                    <h2>34 équipes</h2>
+                    <p>Au sein du CS Chênois qui gère une structure massive</p>
+                </div>
+                <img src="images_siteweb/5f06162b-4dd7-4616-a5d8-1f7d844e3432 2.png" alt="joueur fond vert"
+                    class="block-illustration">
+            </div>
+        </section>
+
+        <!-- STATS 2 -->
+        <section class="stats-visual">
+            <h2 class="centered-title">Ancienneté des clubs</h2>
+            <div class="stats-placeholder">
+                <img class="chiffres-illustration" src="images_siteweb/image_Anciennete.jpeg" alt="Anciennete_club">
+            </div>
+        </section>
+
+        <!-- BLOCKS IMAGES + TEXTE -->
+        <section class="block-text">
+            <!-- Ligne 1 -->
+            <div class="row">
+                <img src="images_siteweb/yvsport 1.png" alt="joueur Yverdon" class="block-illustration">
+                <div class="text-gauche">
+                    <h2>150'000 visiteurs par an</h2>
+                    <p>Sur le site internet officiel d'Yverdon Sport FC</p>
+                </div>
+            </div>
+
+            <!-- Ligne 2 -->
+            <div class="row reverse">
+                <div class="text-droite">
+                    <h2>12'700 places</h2>
+                    <p>Au Stade de la Charrière où évolue FC La Chaux-de-Fonds</p>
+                </div>
+                <img src="images_siteweb/f20cd427-1bd5-4c6a-9255-2af371edc2f3 1.png" alt="joueur fond jaune"
+                    class="block-illustration">
+            </div>
+        </section>
+
+
+
+        <!-- PARAGRAPHES PARALLÈLES -->
+        <section class="parallel-paragraphs">
+            <div class="row">
+                <div>
+                    <h2>Pourquoi télécharger le rapport</h2>
+                    <p>Ce rapport vous fournit des insights détaillés sur les tendances actuelles, les chiffres clés
+                        et les stratégies qui impactent le football suisse...</p>
+                </div>
+                <div>
+                    <h2>Développement du football suisse</h2>
+                    <p>Le but de ce rapport est également de promouvoir et soutenir le développement du football en
+                        Suisse...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULAIRE -->
+        <section class="form-section">
+            <h2>Télécharger le rapport</h2>
+
+            <div id="messageContainer"></div>
+
+            <form id="downloadForm">
+                <input type="text" name="firstName" placeholder="Prénom" required />
+                <input type="text" name="lastName" placeholder="Nom" required />
+                <input type="email" name="email" placeholder="Email" required />
+                <label class="checkbox">
+                    <input type="checkbox" name="newsletterAgreement" required />
+                    J’accepte la newsletter
+                </label>
+                <button type="submit">Télécharger</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <span>HEIG‑VD</span> • <span>Kristina Tomic</span> • <span>Lucas Lourenço Martins</span>
+        </div>
+    </footer>
+
+    <!-- TEMPLATE MESSAGE FORMULAIRE -->
+    <template id="messageItem">
+        <div data-bind-attr-class="messageClass" class="message">
+            <p data-bind="message"></p>
+        </div>
+    </template>
+
+    <script>
+        /* ZOOM IMAGE AU SCROLL */
+        const images = document.querySelectorAll('.block-illustration');
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    } else {
+                        entry.target.classList.remove('is-visible');
+                    }
+                });
+            },
+            {
+                threshold: 0.5
+            }
+        );
+
+        images.forEach(img => observer.observe(img));
+    </script>
 
 </body>
+
 </html>
