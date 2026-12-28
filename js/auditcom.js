@@ -5,7 +5,7 @@
  * 1. Charge la liste des agences (serveur, ou data/exemple.json).
  * 2. Remplace {{valeur}} dans la page.
  * 3. Répète le contenu de chaque <template> pour chaque agence.
- * 4. Envoie le formulaire et lance le téléchargement du rapport.
+ * 4. Envoie le formulaire et lance le téléchargement de l'état du secteur.
  */
 (() => {
   const SAMPLE = 'data/exemple.json';
@@ -224,12 +224,12 @@
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (usingSample) {
-      say("Le formulaire est bien rempli. Avec les données d'exemple, aucun rapport n'est téléchargé.", 'success');
+      say("Le formulaire est bien rempli. Avec les données d'exemple, rien n'est téléchargé.", 'success');
       return;
     }
     const button = form.querySelector('button');
     if (button) button.disabled = true;
-    say('Préparation du rapport…', 'loading');
+    say('Préparation du document…', 'loading');
     form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
     try {
       const response = await fetch(`${source}/api/submit`, {
