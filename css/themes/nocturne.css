@@ -1,0 +1,80 @@
+/*
+ * NOCTURNE : fond indigo, lumière abricot. Le graphique devient un soleil.
+ * Va bien avec un message tourné vers la technologie ou l'avenir.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap");
+
+:root {
+  --bg: #17133a;
+  --surface: #231d52;
+  --ink: #f4f1ff;
+  --muted: #b9b2dc;
+  --line: #433b7d;
+  --accent: #ffb36b;
+  --on-accent: #17133a;
+
+  --font-title: "Bricolage Grotesque", sans-serif;
+  --font-text: "Bricolage Grotesque", sans-serif;
+  --title-weight: 700;
+  --title-spacing: -0.03em;
+  --title-height: 1;
+  --radius: 0.5rem;
+}
+
+.hero { overflow: hidden; }
+.lead { color: var(--muted); }
+
+/* Le soleil : chaque trait tourne selon son rang, et s'allonge selon son score */
+.chart {
+  position: relative;
+  display: block;
+  width: min(100%, 30rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.chart li {
+  position: absolute;
+  left: calc(50% - 0.45%);
+  bottom: 50%;
+  width: 0.9%;
+  min-width: 3px;
+  height: calc(17% + var(--score) * 0.33%);
+  border-radius: 99px;
+  background: linear-gradient(to top, transparent 34%, var(--accent) 34%);
+  transform-origin: bottom center;
+  transform: rotate(calc(var(--rank) / var(--count) * 1turn));
+}
+.hero-chart figcaption { color: var(--muted); text-align: center; }
+
+.figures { background: var(--surface); }
+.figure dd { color: var(--accent); }
+.figure dt { color: var(--muted); }
+
+.agency-list { gap: var(--space-3) var(--space-4); }
+.agency-logo { padding: 0.4rem; border-radius: var(--radius); background: #ffffff; }
+/* Une barre sous chaque agence, remplie selon le score */
+.agency-score {
+  grid-area: 3 / 1 / 4 / -1;
+  height: 4px;
+  margin-top: var(--space-2);
+  overflow: hidden;
+  border-radius: 99px;
+  background: linear-gradient(to right, var(--accent) calc(var(--score) * 1%), var(--line) 0);
+  text-indent: 100%;
+  white-space: nowrap;
+}
+
+.report .wrap {
+  margin-bottom: var(--space-section);
+  padding: var(--space-5) clamp(1.5rem, 5vw, 4rem);
+  border-radius: calc(3 * var(--radius));
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.report .button { background: var(--bg); color: var(--ink); }
+.report-form { --accent: var(--bg); }
+
+@media (min-width: 56rem) {
+  .hero .wrap { grid-template-columns: 6fr 5fr; align-items: center; padding-top: var(--space-3); }
+}

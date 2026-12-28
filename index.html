@@ -1,27 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="src/main.js" type="module" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- À COMPLÉTER : le titre et la description pour les moteurs de recherche.
+       Ajoutez aussi les balises Open Graph (https://ogp.me) pour les réseaux sociaux. -->
+  <title>Titre à compléter</title>
+  <meta name="description" content="Description à compléter">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/base.css">
+  <!-- LE THÈME : remplacez « affiche » par journal, nocturne ou ludique. -->
+  <link rel="stylesheet" href="css/themes/affiche.css">
+  <!-- VOTRE CSS : il passe en dernier, donc il l'emporte sur tout le reste. -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/auditcom.js" defer></script>
 </head>
-<body>
-    <!-- data-bind-global="count" : Affiche le nombre total de rapports (métadonnées globales) -->
-    <h1 data-bind-global="count"></h1>
-    
-    <!-- id="teamList" : Conteneur où seront ajoutés dynamiquement les éléments de l'équipe. Le nom de cet ID ne doit pas être modifié. -->
-    <section id="teamList">
+
+<!-- LES DONNÉES : data-source indique d'où viennent les agences.
+     L'adresse du serveur = les vraies données. « exemple » = le fichier data/exemple.json. -->
+<body data-source="https://auditcom.onrender.com">
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top">Futur&amp;IA</a>
+      <a class="header-link" href="#rapport">Télécharger le rapport</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Que valent les sites des agences digitales ?</h1>
+          <!-- {{count}} est remplacé par le nombre d'agences. -->
+          <p class="lead">Nous avons passé au crible la présence en ligne de {{count}} agences de Suisse romande. Tous les résultats sont dans un seul rapport.</p>
+          <a class="button" href="#rapport">Obtenir le rapport</a>
+        </div>
+
+        <!-- Le graphique : un élément par agence. Sa taille vient de --score, dans le CSS. -->
+        <figure class="hero-chart">
+          <ul class="chart" data-list="agencies" data-sort="performance">
+            <template>
+              <li title="{{name}} : {{performance}} sur 100" style="--score: {{performance}}; --rank: {{rank}}; --count: {{listCount}}"></li>
+            </template>
+          </ul>
+          <figcaption>Performance Lighthouse, une forme par agence</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- id="messageContainer" : Conteneur pour afficher les messages de succès ou d'erreur. Le nom de cet ID ne doit pas être modifié. -->
-    <div id="messageContainer"></div>
+    <section class="figures">
+      <div class="wrap">
+        <h2>Ce que l'étude révèle</h2>
+        <dl class="figure-list">
+          <!-- Deux chiffres calculés à partir des données… -->
+          <div class="figure">
+            <dt>Score moyen de performance, sur 100</dt>
+            <dd>{{average.performance}}</dd>
+          </div>
+          <div class="figure">
+            <dt>Meilleur score d'accessibilité, sur 100</dt>
+            <dd>{{max.accessibility}}</dd>
+          </div>
+          <!-- … et deux à trouver vous-mêmes dans les rapports. -->
+          <div class="figure">
+            <dt>À compléter : un constat tiré des rapports</dt>
+            <dd>00 %</dd>
+          </div>
+          <div class="figure">
+            <dt>À compléter : un autre constat tiré des rapports</dt>
+            <dd>0 sur 0</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-    <!-- id="downloadForm" : Formulaire pour télécharger le PDF. Le nom de cet ID ne doit pas être modifié. -->
-    <form id="downloadForm">
-    </form>
+    <section class="agencies">
+      <div class="wrap">
+        <h2>Les {{count}} agences analysées</h2>
+
+        <!-- LA LISTE : le contenu de <template> est répété pour chaque agence.
+             Les valeurs disponibles sont dans le README. -->
+        <ul class="agency-list" data-list="agencies" data-sort="name">
+          <template>
+            <li class="agency">
+              <img class="agency-logo" data-if="logo" src="{{logo}}" alt="" width="48" height="48" loading="lazy">
+              <h3 class="agency-name">{{name}}</h3>
+              <p class="agency-city">{{city}}</p>
+              <p class="agency-score" style="--score: {{performance}}" title="Performance : {{performance}} sur 100">{{performance}}</p>
+            </li>
+          </template>
+        </ul>
+      </div>
+    </section>
+
+    <section class="report" id="rapport">
+      <div class="wrap">
+        <div class="report-text">
+          <h2>Recevez le rapport complet</h2>
+          <p>Les analyses des {{count}} agences, les synthèses et nos recommandations, réunies dans un PDF.</p>
+        </div>
+
+        <!-- Les attributs « name » doivent rester tels quels : le serveur les attend. -->
+        <form class="report-form" data-form="rapport">
+          <label class="field">
+            <span>Prénom</span>
+            <input type="text" name="firstName" autocomplete="given-name" required>
+          </label>
+          <label class="field">
+            <span>Nom</span>
+            <input type="text" name="lastName" autocomplete="family-name" required>
+          </label>
+          <label class="field field-wide">
+            <span>E-mail</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="check field-wide">
+            <input type="checkbox" name="newsletterAgreement" required>
+            <span>J'accepte de recevoir la newsletter</span>
+          </label>
+          <button class="button field-wide">Télécharger le rapport</button>
+          <!-- Le message de succès ou d'erreur s'affiche ici. -->
+          <p class="form-message field-wide" data-message role="status"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Projet réalisé par Prénom Nom et Prénom Nom</p>
+      <p>HEIG-VD, janvier 2027</p>
+    </div>
+  </footer>
 
 </body>
 </html>

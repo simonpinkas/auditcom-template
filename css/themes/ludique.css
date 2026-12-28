@@ -1,0 +1,76 @@
+/*
+ * LUDIQUE : des formes rondes et des couleurs franches. Chaque agence est
+ * une bulle. Va bien avec un ton léger et des messages courts.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Figtree:wght@400..700&display=swap");
+
+:root {
+  --bg: #d6e6ff;
+  --surface: #ffffff;
+  --ink: #1c2360;
+  --muted: #4c5387;
+  --line: #a9bdea;
+  --accent: #1c2360;
+  --on-accent: #ffffff;
+  --yellow: #ffd64a;
+  --pink: #ffa9c6;
+  --mint: #92e3bf;
+  --coral: #ff8364;
+
+  --font-title: "Fredoka", sans-serif;
+  --font-text: "Figtree", sans-serif;
+  --title-weight: 600;
+  --title-spacing: -0.015em;
+  --title-height: 1.02;
+  --radius: 1.75rem;
+  --bubble: 0.24rem;
+}
+
+.hero .wrap { gap: var(--space-4); padding-top: var(--space-3); }
+.button { padding-inline: var(--space-4); }
+
+/* Les bulles : leur diamètre suit le score. Plus il y a d'agences, plus elles
+   sont petites, pour qu'elles tiennent toutes dans l'accroche. */
+.chart {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: auto;
+}
+.chart li {
+  flex: none;
+  width: calc(var(--score) * var(--bubble) / sqrt(var(--count)));
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+.chart li:nth-of-type(4n + 1) { background: var(--coral); }
+.chart li:nth-of-type(4n + 2) { background: var(--mint); }
+.chart li:nth-of-type(4n + 3) { background: var(--pink); }
+.hero-chart figcaption { color: var(--muted); text-align: center; }
+
+.figures .wrap { padding-top: 0; }
+.figure-list { gap: var(--space-2); }
+.figure { padding: var(--space-3); border-radius: var(--radius); background: var(--yellow); }
+.figure:nth-child(2) { background: var(--mint); }
+.figure:nth-child(3) { background: var(--pink); }
+.figure:nth-child(4) { background: var(--coral); }
+.figure dd { font-size: clamp(2.75rem, 2.2rem + 2vw, 4rem); }
+
+.agencies { background: var(--surface); }
+.agency-list { gap: var(--space-2); }
+.agency { padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius: var(--radius); background: #eef4ff; }
+.agency-name { font-weight: 500; font-size: var(--size-large); }
+.agency-score { font-family: var(--font-title); font-size: var(--size-large); }
+
+.report .wrap { align-items: center; }
+.report-form { padding: var(--space-4) clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius); background: var(--surface); }
+.field input { border: 2px solid var(--line); border-radius: 1rem; }
+.field input:hover { border-color: var(--muted); }
+
+@media (min-width: 56rem) {
+  :root { --bubble: 0.36rem; }
+  .hero .wrap { grid-template-columns: 1fr 1fr; align-items: center; }
+}

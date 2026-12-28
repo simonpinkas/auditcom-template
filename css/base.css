@@ -1,0 +1,223 @@
+/*
+ * BASE : la mise en page commune à tous les thèmes.
+ *
+ * Lisez ce fichier pour comprendre la page, mais écrivez vos règles dans
+ * style.css. Pour changer une couleur, une police ou un espace, redéfinissez
+ * la variable correspondante dans style.css.
+ */
+
+:root {
+  /* Couleurs */
+  --bg: #ffffff;          /* fond de la page */
+  --surface: #f1f3f5;     /* fond des blocs */
+  --ink: #15181c;         /* texte */
+  --muted: #555d66;       /* texte secondaire */
+  --line: #ccd2d8;        /* filets et bordures */
+  --accent: #1d4ed8;      /* boutons, points forts */
+  --on-accent: #ffffff;   /* texte posé sur la couleur d'accent */
+
+  /* Polices : une pour les titres, une pour le texte */
+  --font-title: system-ui, sans-serif;
+  --font-text: system-ui, sans-serif;
+  --title-weight: 700;
+  --title-spacing: -0.02em;
+  --title-height: 1.05;
+
+  /* Tailles de texte : n'en utilisez pas d'autres.
+     clamp(minimum sur mobile, taille fluide, maximum sur grand écran) */
+  --size-small: 0.875rem;
+  --size-text: 1.0625rem;
+  --size-large: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
+  --size-title: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+  --size-figure: clamp(2.75rem, 2rem + 3.4vw, 4.75rem);
+  --size-hero: clamp(2.5rem, 1.5rem + 4.6vw, 5rem);
+
+  /* Espaces : chaque marge et chaque padding prend une de ces valeurs */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-section: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+
+  /* Largeur du contenu et arrondis */
+  --width: 72rem;
+  --radius: 0;
+}
+
+/* --- Page ---------------------------------------------------------------- */
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--size-text);
+}
+
+/* Le contenu est centré et garde une marge sur les côtés */
+.wrap {
+  width: min(var(--width), 100% - 2 * var(--space-3));
+  margin-inline: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-spacing);
+  line-height: var(--title-height);
+}
+h1 { font-size: var(--size-hero); }
+h2 { font-size: var(--size-title); }
+
+ul, dl { padding: 0; list-style: none; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { filter: brightness(1.12); }
+.button:disabled { opacity: 0.6; cursor: progress; }
+
+/* --- En-tête et pied de page --------------------------------------------- */
+
+.site-header .wrap,
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-3);
+}
+.brand {
+  font-family: var(--font-title);
+  font-size: var(--size-large);
+  font-weight: var(--title-weight);
+  text-decoration: none;
+}
+.header-link { font-size: var(--size-small); }
+.site-footer { color: var(--muted); font-size: var(--size-small); }
+
+/* --- Accroche ------------------------------------------------------------ */
+
+.hero .wrap {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-5) var(--space-section);
+}
+.hero-text { display: grid; justify-items: start; gap: var(--space-3); }
+.lead { max-width: 34em; font-size: var(--size-large); }
+
+.hero-chart figcaption { margin-top: var(--space-2); font-size: var(--size-small); }
+
+/* Le graphique : des barres verticales. Chaque <li> reçoit --score (0 à 100). */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35%;
+  height: clamp(10rem, 24vw, 18rem);
+}
+.chart li {
+  flex: 1;
+  height: calc(var(--score) * 1%);
+  background: var(--accent);
+}
+
+/* --- Chiffres clés ------------------------------------------------------- */
+
+.figures .wrap { padding-block: var(--space-section); }
+.figure-list {
+  display: grid;
+  gap: var(--space-4) var(--space-3);
+  margin-top: var(--space-4);
+}
+/* Le chiffre est écrit après sa légende dans le HTML, mais affiché avant */
+.figure { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-1); }
+.figure dd {
+  font-family: var(--font-title);
+  font-size: var(--size-figure);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-spacing);
+  line-height: 1;
+  white-space: nowrap;
+}
+.figure dt { max-width: 18em; }
+
+/* --- Liste des agences --------------------------------------------------- */
+
+.agencies .wrap { padding-block: var(--space-section); }
+.agency-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+}
+.agency {
+  display: grid;
+  grid-template: "logo name score" "logo city score" / auto 1fr auto;
+  align-items: center;
+  column-gap: var(--space-2);
+}
+.agency-logo { grid-area: logo; width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.agency-name { grid-area: name; align-self: end; font-size: var(--size-text); line-height: 1.25; letter-spacing: 0; }
+.agency-city { grid-area: city; align-self: start; color: var(--muted); font-size: var(--size-small); }
+.agency-score { grid-area: score; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* --- Formulaire ---------------------------------------------------------- */
+
+.report .wrap {
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+  padding-block: var(--space-section);
+}
+.report-text { display: grid; align-content: start; gap: var(--space-2); max-width: 32em; }
+.report-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: var(--space-3) var(--space-2);
+}
+.field-wide { grid-column: 1 / -1; }
+.field { display: grid; gap: var(--space-1); }
+.field span { font-size: var(--size-small); font-weight: 600; }
+.field input {
+  width: 100%;
+  padding: 0.75rem var(--space-2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+}
+.field input[aria-invalid="true"] { outline: 2px solid currentColor; outline-offset: 2px; }
+.check { display: flex; align-items: flex-start; gap: var(--space-1); }
+.check input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15em; accent-color: var(--accent); }
+.form-message { font-weight: 600; }
+.form-message:empty { display: none; }
+
+/* --- Écrans plus larges -------------------------------------------------- */
+
+/* Sans media query, la page est celle du mobile. On ajoute ensuite des colonnes. */
+
+@media (min-width: 32rem) {
+  .figure-list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 56rem) {
+  .figure-list { grid-template-columns: repeat(4, 1fr); }
+  .report .wrap { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

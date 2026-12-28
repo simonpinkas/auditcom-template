@@ -1,0 +1,53 @@
+/*
+ * AFFICHE : un aplat de couleur, un titre énorme, des filets épais.
+ * Dans l'esprit des affiches suisses. Va bien avec un message direct.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap");
+
+:root {
+  --bg: #ffffff;
+  --surface: #ff5436;
+  --ink: #111111;
+  --muted: #4d4d4d;
+  --line: #111111;
+  --accent: #111111;
+  --on-accent: #ffffff;
+
+  --font-title: "Archivo", sans-serif;
+  --font-text: "Archivo", sans-serif;
+  --title-weight: 800;
+  --title-spacing: -0.035em;
+  --title-height: 0.95;
+  --size-hero: clamp(2.75rem, 0.8rem + 8.4vw, 8.25rem);
+  --size-figure: clamp(3.25rem, 2.2rem + 2.6vw, 4.75rem);
+}
+
+/* L'aplat couvre l'en-tête et l'accroche */
+.site-header, .hero { background: var(--surface); }
+.brand, h1, h2, .figure dd { font-stretch: 112%; }
+
+/* Le texte se place sous le titre, à droite */
+.hero .wrap { gap: var(--space-4); padding-block: var(--space-4) 0; }
+.hero-text { gap: var(--space-4); }
+
+/* Les barres sortent du bas de l'aplat */
+.hero-chart { display: flex; flex-direction: column-reverse; }
+.hero-chart figcaption { margin: 0 0 var(--space-2); }
+
+.figure { padding-top: var(--space-2); border-top: 6px solid var(--line); }
+
+.agencies .wrap { padding-top: 0; }
+.agency-list { gap: 0 var(--space-3); border-top: 6px solid var(--line); }
+.agency { padding-block: var(--space-2); border-bottom: 1px solid var(--line); }
+.agency-name { font-weight: 700; }
+.agency-score { font-size: var(--size-large); font-weight: 800; }
+
+.report { background: var(--ink); color: #ffffff; }
+.report .button { background: var(--surface); color: var(--ink); }
+.report-form { --accent: #ff5436; }
+
+@media (min-width: 56rem) {
+  .hero-text { grid-template-columns: 1fr 1fr; align-items: end; }
+  .hero-text h1 { grid-column: 1 / -1; }
+  .hero-text .button { justify-self: end; }
+}

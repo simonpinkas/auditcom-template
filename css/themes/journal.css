@@ -1,0 +1,56 @@
+/*
+ * JOURNAL : une page de presse. Caractères à empattements, filets fins,
+ * colonnes. Va bien avec un ton sérieux et des textes un peu plus longs.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Public+Sans:wght@400..700&display=swap");
+
+:root {
+  --bg: #f6f8f7;
+  --surface: #e6ecea;
+  --ink: #14211d;
+  --muted: #51605b;
+  --line: #a9b6b1;
+  --accent: #0b5d47;
+  --on-accent: #ffffff;
+
+  --font-title: "Newsreader", serif;
+  --font-text: "Public Sans", sans-serif;
+  --title-weight: 500;
+  --title-spacing: -0.025em;
+  --title-height: 1.04;
+  --size-hero: clamp(2.75rem, 1.6rem + 4.8vw, 5.5rem);
+}
+
+/* Le nom centré entre deux filets, comme le titre d'un journal */
+.site-header .wrap {
+  flex-direction: column;
+  align-items: center;
+  border-bottom: 3px double var(--ink);
+}
+.brand { font-size: var(--size-title); }
+
+.hero .wrap { padding-bottom: var(--space-5); }
+.hero-chart { padding: var(--space-3) 0; border-block: 1px solid var(--line); }
+
+/* Des traits fins plutôt que des barres pleines */
+.chart { height: clamp(9rem, 20vw, 20rem); }
+.chart li { flex: none; width: 3px; border-top: 9px solid var(--accent); background: var(--line); }
+.chart { justify-content: space-between; }
+
+.figures .wrap { padding-block: 0 var(--space-section); }
+.figure-list { gap: var(--space-4) 0; }
+.figure { padding-inline: var(--space-3); border-left: 1px solid var(--line); }
+.figure dd { color: var(--accent); }
+
+.agencies { background: var(--surface); }
+.agency-list { gap: 0 var(--space-4); }
+.agency { padding-block: var(--space-2); border-top: 1px solid var(--line); }
+.agency-logo { width: 2rem; height: 2rem; }
+.agency-name { font-size: var(--size-large); font-weight: 600; }
+.agency-score { font-family: var(--font-title); font-size: var(--size-large); }
+
+.field input { border-color: var(--muted); background: #ffffff; }
+
+@media (min-width: 56rem) {
+  .hero .wrap { grid-template-columns: 7fr 5fr; align-items: end; }
+}

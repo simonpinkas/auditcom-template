@@ -1,5 +1,18 @@
-@import "reset.css";
+/*
+ * VOTRE CSS
+ *
+ * Commencez par redéfinir quelques variables : toute la page suit. La liste
+ * complète est au début de css/base.css.
+ *
+ * Exemple (enlevez les commentaires pour essayer) :
+ */
 
-img {
-    width: 250px;
+/*
+:root {
+  --accent: #7a1fa2;
+  --on-accent: #ffffff;
+  --radius: 0.75rem;
 }
+*/
+
+/* Écrivez vos propres règles ci-dessous. */
