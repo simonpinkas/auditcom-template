@@ -1,27 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="src/main.js" type="module" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  <!-- À COMPLÉTER : le titre et la description pour les moteurs de recherche.
+       Ajoutez aussi les balises Open Graph (https://ogp.me) pour les réseaux sociaux. -->
+  <title>Titre à compléter</title>
+  <meta name="description" content="Description à compléter">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/auditcom.js" defer></script>
 </head>
-<body>
-    <!-- data-bind-global="count" : Affiche le nombre total de rapports (métadonnées globales) -->
-    <h1 data-bind-global="count"></h1>
-    
-    <!-- id="teamList" : Conteneur où seront ajoutés dynamiquement les éléments de l'équipe. Le nom de cet ID ne doit pas être modifié. -->
-    <section id="teamList">
+
+<!-- LES DONNÉES : data-source indique d'où viennent les agences.
+     L'adresse du serveur = les vraies données. « exemple » = le fichier data/exemple.json. -->
+<body data-source="https://auditcom.onrender.com">
+
+  <!-- Le contenu suit l'ordre du wireframe. Ajoutez les classes et les éléments
+       dont vous avez besoin. Tous les textes sont à remplacer. -->
+
+  <header>
+    <a href="#">Logo</a>
+    <a href="#rapport">Lien vers le formulaire</a>
+  </header>
+
+  <main>
+
+    <section>
+      <h1>Votre grand titre, une phrase courte</h1>
+      <!-- {{count}} est remplacé par le nombre d'agences. -->
+      <p>L'introduction, en deux ou trois lignes : ce que contient l'étude, et sur combien d'agences elle porte ({{count}}).</p>
+      <a href="#rapport">Bouton principal</a>
+
+      <!-- LE GRAPHIQUE : un <li> par agence. Le score arrive dans le CSS par la
+           variable --score (de 0 à 100). À vous d'en faire une forme. -->
+      <figure>
+        <ul data-list="agencies" data-sort="performance">
+          <template>
+            <li style="--score: {{performance}}" title="{{name}} : {{performance}} sur 100"></li>
+          </template>
+        </ul>
+        <figcaption>Légende : ce que montre le graphique</figcaption>
+      </figure>
     </section>
 
-    <!-- id="messageContainer" : Conteneur pour afficher les messages de succès ou d'erreur. Le nom de cet ID ne doit pas être modifié. -->
-    <div id="messageContainer"></div>
+    <section>
+      <h2>Titre des chiffres clés</h2>
+      <!-- Deux chiffres calculés à partir des données, et deux à trouver dans vos rapports. -->
+      <dl>
+        <div>
+          <dt>Score moyen de performance, sur 100</dt>
+          <dd>{{average.performance}}</dd>
+        </div>
+        <div>
+          <dt>Meilleur score d'accessibilité, sur 100</dt>
+          <dd>{{max.accessibility}}</dd>
+        </div>
+        <div>
+          <dt>Votre constat, tiré des rapports</dt>
+          <dd>00</dd>
+        </div>
+        <div>
+          <dt>Votre second constat, tiré des rapports</dt>
+          <dd>00</dd>
+        </div>
+      </dl>
+    </section>
 
-    <!-- id="downloadForm" : Formulaire pour télécharger le PDF. Le nom de cet ID ne doit pas être modifié. -->
-    <form id="downloadForm">
-    </form>
+    <section>
+      <h2>Titre de la liste, {{count}} agences</h2>
+
+      <!-- LA LISTE : le contenu de <template> est répété pour chaque agence.
+           Les valeurs disponibles sont dans le README. -->
+      <ul data-list="agencies" data-sort="name">
+        <template>
+          <li>
+            <img data-if="logo" src="{{logo}}" alt="" width="48" height="48" loading="lazy">
+            <h3>{{name}}</h3>
+            <p>{{city}}</p>
+            <p>{{performance}}</p>
+          </li>
+        </template>
+      </ul>
+    </section>
+
+    <section id="rapport">
+      <h2>Titre du formulaire</h2>
+      <p>Une phrase qui dit ce que le visiteur va recevoir.</p>
+
+      <!-- LE FORMULAIRE : gardez data-form, data-message et les attributs « name ».
+           Le serveur les attend tels quels. -->
+      <form data-form="rapport">
+        <label>
+          Prénom
+          <input type="text" name="firstName" autocomplete="given-name" required>
+        </label>
+        <label>
+          Nom
+          <input type="text" name="lastName" autocomplete="family-name" required>
+        </label>
+        <label>
+          E-mail
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+          <input type="checkbox" name="newsletterAgreement" required>
+          J'accepte de recevoir la newsletter
+        </label>
+        <button>Bouton du formulaire</button>
+        <!-- Le message de réussite ou d'erreur s'affiche ici. -->
+        <p data-message role="status"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Projet réalisé par Prénom Nom et Prénom Nom</p>
+    <p>HEIG-VD, janvier 2027</p>
+  </footer>
 
 </body>
 </html>
