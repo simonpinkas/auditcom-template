@@ -17,23 +17,24 @@
 
 <!-- LES DONNÉES : data-source indique d'où viennent les agences.
      L'adresse du serveur = les vraies données. « exemple » = le fichier data/exemple.json. -->
-<body data-source="https://auditcom.onrender.com">
+<body data-source="exemple">
 
-  <!-- Le contenu suit l'ordre du wireframe. Ajoutez les classes et les éléments
-       dont vous avez besoin. Tous les textes sont à remplacer. -->
+  <!-- La page fait connaître l'état du secteur, le document publié par Futur&IA, et
+       permet de le télécharger. Le contenu suit l'ordre du wireframe. Ajoutez les
+       classes et les éléments dont vous avez besoin, et réécrivez les textes. -->
 
   <header>
-    <a href="#">Logo</a>
-    <a href="#rapport">Lien vers le formulaire</a>
+    <a href="#">Futur&amp;IA</a>
+    <a href="#rapport">Obtenir l'état du secteur</a>
   </header>
 
   <main>
 
     <section>
-      <h1>Votre grand titre, une phrase courte</h1>
+      <h1>Votre grand titre sur l'état du secteur</h1>
       <!-- {{count}} est remplacé par le nombre d'agences. -->
-      <p>L'introduction, en deux ou trois lignes : ce que contient l'étude, et sur combien d'agences elle porte ({{count}}).</p>
-      <a href="#rapport">Bouton principal</a>
+      <p>L'introduction, en deux ou trois lignes : ce que contient l'état du secteur publié par Futur&amp;IA, et sur combien d'agences il porte ({{count}}).</p>
+      <a href="#rapport">Obtenir l'état du secteur</a>
 
       <!-- LE GRAPHIQUE : un <li> par agence. Le score arrive dans le CSS par la
            variable --score (de 0 à 100). À vous d'en faire une forme. -->
@@ -49,7 +50,9 @@
 
     <section>
       <h2>Titre des chiffres clés</h2>
-      <!-- Deux chiffres calculés à partir des données, et deux à trouver dans vos rapports. -->
+      <!-- Deux chiffres calculés à partir des données, et deux à trouver dans vos rapports.
+           Dans une <dl>, la légende (dt) s'écrit avant le chiffre (dd). Le wireframe montre
+           le chiffre au-dessus : inversez-les dans le CSS, pas ici. -->
       <dl>
         <div>
           <dt>Score moyen de performance, sur 100</dt>
@@ -88,7 +91,7 @@
     </section>
 
     <section id="rapport">
-      <h2>Titre du formulaire</h2>
+      <h2>Recevez l'état du secteur</h2>
       <p>Une phrase qui dit ce que le visiteur va recevoir.</p>
 
       <!-- LE FORMULAIRE : gardez data-form, data-message et les attributs « name ».
@@ -110,7 +113,7 @@
           <input type="checkbox" name="newsletterAgreement" required>
           J'accepte de recevoir la newsletter
         </label>
-        <button>Bouton du formulaire</button>
+        <button>Télécharger l'état du secteur</button>
         <!-- Le message de réussite ou d'erreur s'affiche ici. -->
         <p data-message role="status"></p>
       </form>

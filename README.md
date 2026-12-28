@@ -1,6 +1,6 @@
 # AuditCom : page de départ
 
-Le contenu et les données sont là, le style est à vous. Le wireframe dit où vont les choses. Vous écrivez du HTML et du CSS, jamais de JavaScript.
+Cette page fait connaître l'**état du secteur**, le document publié par Futur&IA, et permet de le télécharger. Le contenu et les données sont là, le style est à vous. Le wireframe dit où vont les choses. Vous écrivez du HTML et du CSS, jamais de JavaScript.
 
 ## Démarrer
 
@@ -19,6 +19,21 @@ Faites valider votre fiche de style avant d'écrire du CSS.
 | `css/reset.css` | Enlève les styles par défaut du navigateur. À laisser tel quel. |
 | `data/exemple.json` | Les données d'exemple. Ouvrez ce fichier pour voir à quoi elles ressemblent. |
 | `js/auditcom.js` | Relie la page aux données. À laisser tel quel. |
+
+## Les unités
+
+Le wireframe donne ses mesures en unités relatives. Ainsi, la page suit la taille de texte choisie par le visiteur dans son navigateur.
+
+| Pour | Unité | Exemple |
+|---|---|---|
+| Tailles de texte, espaces, largeur maximale | `rem` | `1.5rem` |
+| Colonnes | `fr` | `1fr 1fr` |
+| Interligne | sans unité | `1.5` |
+| Espacement des lettres | `em` | `-0.02em` |
+| Longueur des lignes | `ch` | `65ch` au maximum |
+| Filets et contours | `px` | `1px`, `3px` |
+
+`1rem` vaut 16 px par défaut. Figma affiche des pixels : **divisez par 16** pour obtenir des rem (24 px ÷ 16 = `1.5rem`). Ne fixez pas de `font-size` en px sur `html`, sinon le réglage du visiteur ne compte plus.
 
 ## Les données dynamiques
 
@@ -53,11 +68,13 @@ Placez un `<template>` dans un élément `data-list="agencies"`. Son contenu est
 | Pour chaque agence | |
 |---|---|
 | `{{name}}` | nom |
-| `{{city}}` | ville |
+| `{{city}}`, `{{canton}}` | ville et canton du bureau principal |
+| `{{employees}}` | nombre d'employé·e·s |
 | `{{logo}}` | adresse du logo, pour `<img src="{{logo}}" alt="">` |
 | `{{website}}` | site web |
 | `{{linkedin}}`, `{{instagram}}`, `{{facebook}}` | réseaux sociaux |
 | `{{performance}}`, `{{accessibility}}`, `{{bestPractices}}`, `{{seo}}` | scores Lighthouse, de 0 à 100 |
+| `{{ecoIndex}}` | EcoIndex, de 0 à 100 : plus c'est haut, mieux c'est |
 | `{{rank}}` | position dans la liste : 1, 2, 3… |
 
 ### Trier, limiter, filtrer
@@ -66,13 +83,14 @@ Placez un `<template>` dans un élément `data-list="agencies"`. Son contenu est
 <ul data-list="agencies" data-sort="-seo" data-limit="5">        <!-- les 5 meilleurs scores SEO -->
 <ul data-list="agencies" data-sort="name">                       <!-- de A à Z -->
 <ul data-list="agencies" data-filter="city=Lausanne">            <!-- seulement Lausanne -->
+<ul data-list="agencies" data-filter="canton=Vaud">              <!-- seulement le canton de Vaud -->
 ```
 
 Le signe `-` inverse l'ordre.
 
 ### Masquer ce qui est vide
 
-Toutes les agences n'ont pas un compte Instagram. Avec `data-if`, l'élément n'apparaît que si la valeur existe :
+Toutes les agences n'ont pas un compte Instagram, et leur nombre d'employé·e·s n'est pas toujours connu. Avec `data-if`, l'élément n'apparaît que si la valeur existe :
 
 ```html
 <a data-if="instagram" href="{{instagram}}">Instagram</a>
