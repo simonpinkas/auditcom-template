@@ -1,255 +1,110 @@
-# Template AuditCom
+# AuditCom : page de départ
 
-Ce projet est un template pour afficher une liste de rapports PDF et permettre leur téléchargement via un formulaire avec suivi de progression en temps réel.
+Le contenu et les données sont là, le style est à vous. Le wireframe dit où vont les choses. Vous écrivez du HTML et du CSS, jamais de JavaScript.
 
-## 📁 Structure du projet
+## Démarrer
 
-```
-auditcom-template/
-├── index.html              # Page principale (MODIFIABLE)
-├── css/
-│   ├── reset.css          # Reset CSS (ne pas modifier)
-│   └── style.css          # Styles personnalisés (MODIFIABLE)
-├── src/
-│   ├── main.js            # Logique principale (ne pas modifier)
-│   ├── templating.js      # Système de templating (ne pas modifier)
-│   └── loadTemplate.js    # Chargement des templates (ne pas modifier)
-└── templates/
-    ├── teamItem.html      # Template pour chaque élément (MODIFIABLE)
-    └── messageItem.html   # Template pour les messages (MODIFIABLE)
-```
+1. Faites un fork de ce dépôt, puis clonez-le.
+2. Ouvrez le dossier dans VS Code et lancez `index.html` avec l'extension **Live Server**. Un double-clic sur le fichier ne suffit pas.
+3. La page est brute : c'est normal. Une étiquette en bas à gauche indique d'où viennent les données. Si le serveur ne répond pas, la page utilise 24 agences fictives et vous pouvez continuer à travailler.
 
-## 🎯 Fichiers modifiables
+Faites valider votre fiche de style avant d'écrire du CSS.
 
-Vous pouvez modifier **uniquement** les fichiers suivants :
-- ✅ `index.html` - Structure de la page principale
-- ✅ `css/style.css` - Styles personnalisés
-- ✅ `templates/teamItem.html` - Template pour chaque élément de la liste
-- ✅ `templates/messageItem.html` - Template pour les messages
+## Les fichiers
 
-**Fichiers à ne pas modifier :**
-- ❌ `src/main.js` - Contient la logique de l'application
-- ❌ `src/templating.js` - Système de templating
-- ❌ `src/loadTemplate.js` - Chargement des templates
-- ❌ `css/reset.css` - Reset CSS de base
+| Fichier | À faire |
+|---|---|
+| `index.html` | Votre contenu. **Modifiez-le** : ajoutez les classes et les éléments dont vous avez besoin. |
+| `css/style.css` | Votre style. **Écrivez ici**, le fichier est vide. |
+| `css/reset.css` | Enlève les styles par défaut du navigateur. À laisser tel quel. |
+| `data/exemple.json` | Les données d'exemple. Ouvrez ce fichier pour voir à quoi elles ressemblent. |
+| `js/auditcom.js` | Relie la page aux données. À laisser tel quel. |
 
-## 🔧 Configuration de `index.html`
+## Les données dynamiques
 
-### IDs obligatoires
+Vos pages affichent des données qui changent : quand une agence est ajoutée sur le serveur, elle apparaît sur votre site sans que vous touchiez au code.
 
-Ces IDs **doivent absolument être présents** et **ne doivent pas être modifiés** :
+### Afficher une valeur
+
+Écrivez son nom entre doubles accolades, n'importe où dans la page :
 
 ```html
-<!-- Conteneur pour la liste des éléments -->
-<section id="teamList"></section>
-
-<!-- Conteneur pour les messages de succès/erreur -->
-<div id="messageContainer"></div>
-
-<!-- Formulaire de téléchargement -->
-<form id="downloadForm"></form>
+<h2>Les {{count}} agences analysées</h2>
 ```
 
-### Métadonnées globales
+| Dans toute la page | |
+|---|---|
+| `{{count}}` | nombre d'agences |
+| `{{average.performance}}` | moyenne d'un score |
+| `{{min.seo}}`, `{{max.seo}}` | score le plus bas, le plus haut |
 
-Utilisez `data-bind-global` pour afficher des métadonnées globales :
+### Répéter un bloc pour chaque agence
+
+Placez un `<template>` dans un élément `data-list="agencies"`. Son contenu est répété pour chaque agence :
 
 ```html
-<!-- Affiche le nombre total de rapports -->
-<h1 data-bind-global="count"></h1>
+<ul data-list="agencies">
+  <template>
+    <li>{{name}}, à {{city}}</li>
+  </template>
+</ul>
 ```
 
-**Données disponibles :**
-- `count` - Nombre total de rapports
+| Pour chaque agence | |
+|---|---|
+| `{{name}}` | nom |
+| `{{city}}` | ville |
+| `{{logo}}` | adresse du logo, pour `<img src="{{logo}}" alt="">` |
+| `{{website}}` | site web |
+| `{{linkedin}}`, `{{instagram}}`, `{{facebook}}` | réseaux sociaux |
+| `{{performance}}`, `{{accessibility}}`, `{{bestPractices}}`, `{{seo}}` | scores Lighthouse, de 0 à 100 |
+| `{{rank}}` | position dans la liste : 1, 2, 3… |
 
-## 🎨 Template `teamItem.html`
-
-Ce template définit la structure de chaque élément PDF dans la liste. Vous pouvez modifier le HTML et ajouter des classes CSS, mais **vous devez conserver les attributs `data-bind`**.
-
-### Attributs disponibles
+### Trier, limiter, filtrer
 
 ```html
-<template>
-  <article>
-    <!-- Logo de l'équipe -->
-    <img data-bind-attr-src="logoUrl" alt="Logo">
-    
-    <!-- Nom de l'équipe -->
-    <h2 data-bind="teamName"></h2>
-    
-    <!-- Date de téléversement (formatée automatiquement) -->
-    <p data-bind="uploadedAt"></p>
-    
-    <!-- Auteur du document -->
-    <p data-bind="author"></p>
-  </article>
-</template>
+<ul data-list="agencies" data-sort="-seo" data-limit="5">        <!-- les 5 meilleurs scores SEO -->
+<ul data-list="agencies" data-sort="name">                       <!-- de A à Z -->
+<ul data-list="agencies" data-filter="city=Lausanne">            <!-- seulement Lausanne -->
 ```
 
-**Données disponibles :**
-- `logoUrl` - URL complète du logo (construite automatiquement depuis l'API)
-- `teamName` - Nom de l'équipe (affiche "—" si non fourni)
-- `uploadedAt` - Date de téléversement (formatée automatiquement)
-- `author` - Auteur du document PDF
+Le signe `-` inverse l'ordre.
 
-## 💬 Template `messageItem.html`
+### Masquer ce qui est vide
 
-Ce template définit l'affichage des messages (succès, erreur, chargement) avec barre de progression.
-
-### Structure
+Toutes les agences n'ont pas un compte Instagram. Avec `data-if`, l'élément n'apparaît que si la valeur existe :
 
 ```html
-<template>
-  <aside data-bind-attr-class="messageClass" class="message">
-    <p data-bind="message"></p>
-    <div class="progress-container" data-bind-attr-style="progressContainerStyle">
-      <progress 
-        data-bind-attr-value="progressValue" 
-        data-bind-attr-max="progressMax" 
-        class="progress-bar"
-      ></progress>
-      <span class="progress-text" data-bind="progressPercent"></span>
-    </div>
-  </aside>
-</template>
+<a data-if="instagram" href="{{instagram}}">Instagram</a>
 ```
 
-### Attributs disponibles
+### Dessiner avec les données
 
-- `data-bind="message"` - Texte du message à afficher
-- `data-bind-attr-class="messageClass"` - Classe CSS (`success`, `error`, ou `loading`)
-- `data-bind-attr-style="progressContainerStyle"` - Style pour afficher/masquer la barre de progression
-- `data-bind-attr-value="progressValue"` - Valeur actuelle de progression (en bytes)
-- `data-bind-attr-max="progressMax"` - Valeur maximale (Content-Length ou estimation)
-- `data-bind="progressPercent"` - Texte de progression (pourcentage ou MB)
-
-### Types de messages
-
-- **`success`** : Fond vert, disparaît automatiquement après 5 secondes
-- **`error`** : Fond rouge, reste affiché jusqu'au prochain message
-- **`loading`** : Fond bleu, affiche une barre de progression avec pourcentage ou MB téléchargés
-
-### Barre de progression
-
-La barre de progression utilise l'élément HTML5 `<progress>` natif :
-- Utilise le header `Content-Length` de la réponse HTTP pour une progression précise
-- Affiche un pourcentage si `Content-Length` est disponible
-- Affiche les MB téléchargés si `Content-Length` n'est pas disponible
-- S'ajuste automatiquement si le fichier dépasse la taille annoncée
-
-## 📝 Formulaire de téléchargement
-
-Le formulaire avec l'ID `downloadForm` est automatiquement connecté à l'API. Ajoutez les champs de obligatoires :
+Passez une valeur au CSS avec une variable, puis utilisez-la dans un calcul :
 
 ```html
-<form id="downloadForm">
-    <input type="text" name="lastName" placeholder="Nom">
-    <input type="text" name="firstName" placeholder="Prénom">
-    <input type="email" name="email" placeholder="Email">
-    <input type="checkbox" name="newsletterAgreement" id="consent">
-    <label for="consent">J'accepte de recevoir la newsletter</label>
-    <button type="submit">Télécharger</button>
-</form>
+<li style="--score: {{performance}}">{{name}}</li>
 ```
-
-**Comportement :**
-- Les données sont envoyées en JSON à l'API lors de la soumission
-- Le champ `newsletterAgreement` est automatiquement converti en `"true"` ou `"false"`
-- Le PDF est téléchargé automatiquement sous le nom `rapport-auditcom.pdf`
-- Les messages s'affichent dans `#messageContainer`
-- La progression du téléchargement est affichée en temps réel
-
-## 🚀 Démarrage
-
-### ⚠️ Serveur HTTP requis
-
-**Les modules JavaScript ES6 nécessitent un serveur HTTP.** Ne pas ouvrir directement `index.html` avec `file://`.
-
-### Options de serveur
-
-**Option 1 : Live Server (recommandé pour VS Code/Cursor)**
-1. Installez l'extension "Live Server" par Ritwick Dey
-2. Clic droit sur `index.html` → "Open with Live Server"
-
-**Option 2 : Python**
-```bash
-python3 -m http.server 8000
-```
-Puis ouvrez `http://localhost:8000`
-
-**Option 3 : Node.js**
-```bash
-npx serve -p 8000
-```
-Puis ouvrez `http://localhost:8000`
-
-## 🔌 API
-
-**Base URL :** `https://auditcom.onrender.com/api`
-
-**Endpoints :**
-- `GET /pdfs` - Récupère la liste des PDFs avec métadonnées
-- `POST /submit` - Soumet le formulaire et retourne un PDF (streaming avec Content-Length)
-
-## ⚠️ Points d'attention
-
-1. **IDs obligatoires** : `teamList`, `messageContainer`, `downloadForm` doivent être présents dans `index.html`
-2. **Attributs `data-bind`** : Conservez les noms exacts des attributs dans les templates
-3. **Balise `<template>`** : Chaque template doit contenir une balise `<template>` à la racine
-4. **Serveur HTTP** : Utilisez toujours un serveur HTTP local (pas `file://`)
-5. **Content-Length** : Le suivi de progression est plus précis si l'API envoie le header `Content-Length`
-
-## 📚 Système de templating
-
-Le système fonctionne automatiquement :
-
-1. **Chargement** : Les templates sont chargés au démarrage
-2. **Remplissage global** : `fillGlobals()` remplit les éléments avec `data-bind-global`
-3. **Remplissage des items** : `fillTemplate()` remplit chaque élément avec les données de l'API
-4. **Insertion** : Les éléments sont ajoutés dans `#teamList`
-5. **Messages** : Les messages s'affichent automatiquement dans `#messageContainer`
-
-## 💡 Personnalisation
-
-### Styles CSS
-
-Le fichier `css/style.css` utilise des variables CSS pour faciliter la personnalisation :
 
 ```css
-:root {
-  --color-success-bg: #e8f5e9;
-  --color-error-bg: #ffebee;
-  --color-loading-bg: #e3f2fd;
-  /* ... autres variables */
-}
+li { width: calc(var(--score) * 1%); }
 ```
 
-Vous pouvez modifier ces variables pour changer les couleurs, espacements, etc.
+C'est ainsi que vous dessinerez le graphique du wireframe. Il doit rester lisible avec 10 agences comme avec 60.
 
-### Exemple de styles personnalisés
+## Le formulaire
 
-```css
-/* Liste des PDFs */
-#teamList {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1rem;
-    padding: 2rem;
-}
+Gardez `data-form="rapport"` et les attributs `name` des champs : `firstName`, `lastName`, `email` et `newsletterAgreement`. Tout le reste peut changer. Le message s'affiche dans l'élément `data-message`, avec `data-state` à `loading`, `success` ou `error` si vous voulez le colorer.
 
-#teamList article {
-    border: 1px solid #ccc;
-    padding: 1rem;
-    border-radius: 8px;
-}
+## Publier
 
-/* Formulaire */
-#downloadForm {
-    max-width: 500px;
-    margin: 2rem auto;
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-```
+Dans votre dépôt GitHub : *Settings*, *Pages*, puis la branche `main`. Utilisez des chemins relatifs (`img/photo.jpg`, pas `/img/photo.jpg`) et respectez les majuscules : `Photo.jpg` et `photo.jpg` sont deux fichiers différents en ligne.
+
+## En cas de problème
+
+| Ce que vous voyez | Ce qu'il faut vérifier |
+|---|---|
+| Étiquette rouge en bas à gauche | Cliquez dessus : elle nomme l'erreur. |
+| `{{nom}}` reste affiché | Ce nom n'existe pas. Comparez avec les tableaux ci-dessus. |
+| « Données d'exemple » | Le serveur ne répond pas ou est encore vide. Pour travailler exprès avec l'exemple, mettez `data-source="exemple"` sur `<body>`. |
+| « Aucune donnée » | Ouvrez la page avec Live Server. |
