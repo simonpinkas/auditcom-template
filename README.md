@@ -68,11 +68,13 @@ Placez un `<template>` dans un élément `data-list="agencies"`. Son contenu est
 | Pour chaque agence | |
 |---|---|
 | `{{name}}` | nom |
-| `{{city}}` | ville |
+| `{{city}}`, `{{canton}}` | ville et canton du bureau principal |
+| `{{employees}}` | nombre d'employé·e·s |
 | `{{logo}}` | adresse du logo, pour `<img src="{{logo}}" alt="">` |
 | `{{website}}` | site web |
 | `{{linkedin}}`, `{{instagram}}`, `{{facebook}}` | réseaux sociaux |
 | `{{performance}}`, `{{accessibility}}`, `{{bestPractices}}`, `{{seo}}` | scores Lighthouse, de 0 à 100 |
+| `{{ecoIndex}}` | EcoIndex, de 0 à 100 : plus c'est haut, mieux c'est |
 | `{{rank}}` | position dans la liste : 1, 2, 3… |
 
 ### Trier, limiter, filtrer
@@ -81,13 +83,14 @@ Placez un `<template>` dans un élément `data-list="agencies"`. Son contenu est
 <ul data-list="agencies" data-sort="-seo" data-limit="5">        <!-- les 5 meilleurs scores SEO -->
 <ul data-list="agencies" data-sort="name">                       <!-- de A à Z -->
 <ul data-list="agencies" data-filter="city=Lausanne">            <!-- seulement Lausanne -->
+<ul data-list="agencies" data-filter="canton=Vaud">              <!-- seulement le canton de Vaud -->
 ```
 
 Le signe `-` inverse l'ordre.
 
 ### Masquer ce qui est vide
 
-Toutes les agences n'ont pas un compte Instagram. Avec `data-if`, l'élément n'apparaît que si la valeur existe :
+Toutes les agences n'ont pas un compte Instagram, et leur nombre d'employé·e·s n'est pas toujours connu. Avec `data-if`, l'élément n'apparaît que si la valeur existe :
 
 ```html
 <a data-if="instagram" href="{{instagram}}">Instagram</a>

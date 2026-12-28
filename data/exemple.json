@@ -6,6 +6,8 @@
       "name": "Agence Lucarne",
       "website": "https://example.com/",
       "city": "Martigny",
+      "canton": "Valais",
+      "employees": 12,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -13,6 +15,7 @@
       "accessibility": 98,
       "bestPractices": 61,
       "seo": 89,
+      "ecoIndex": 21,
       "logo": "logos/logo-08.svg"
     },
     {
@@ -20,6 +23,8 @@
       "name": "Agence Virgule d'Or",
       "website": "https://example.com/",
       "city": "Sion",
+      "canton": "Valais",
+      "employees": 15,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -27,6 +32,7 @@
       "accessibility": 98,
       "bestPractices": 86,
       "seo": 79,
+      "ecoIndex": 59,
       "logo": "logos/logo-16.svg"
     },
     {
@@ -34,6 +40,8 @@
       "name": "Atelier Brumaire",
       "website": "https://example.com/",
       "city": "Lausanne",
+      "canton": "Vaud",
+      "employees": 3,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -41,6 +49,7 @@
       "accessibility": 66,
       "bestPractices": 92,
       "seo": 73,
+      "ecoIndex": 18,
       "logo": "logos/logo-01.svg"
     },
     {
@@ -48,6 +57,8 @@
       "name": "Atelier Parenthèse",
       "website": "https://example.com/",
       "city": "Fribourg",
+      "canton": "Fribourg",
+      "employees": 24,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -55,6 +66,7 @@
       "accessibility": 71,
       "bestPractices": 84,
       "seo": 87,
+      "ecoIndex": 15,
       "logo": "logos/logo-23.svg"
     },
     {
@@ -62,6 +74,8 @@
       "name": "Bise Noire Studio",
       "website": "https://example.com/",
       "city": "Delémont",
+      "canton": "Jura",
+      "employees": 12,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": "https://example.com/facebook",
@@ -69,6 +83,7 @@
       "accessibility": 67,
       "bestPractices": 68,
       "seo": 84,
+      "ecoIndex": 74,
       "logo": "logos/logo-19.svg"
     },
     {
@@ -76,6 +91,8 @@
       "name": "Bureau Mélèze",
       "website": "https://example.com/",
       "city": "Montreux",
+      "canton": "Vaud",
+      "employees": null,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": "https://example.com/facebook",
@@ -83,6 +100,7 @@
       "accessibility": 73,
       "bestPractices": 73,
       "seo": 72,
+      "ecoIndex": 34,
       "logo": "logos/logo-10.svg"
     },
     {
@@ -90,6 +108,8 @@
       "name": "Cabinet Marmotte",
       "website": "https://example.com/",
       "city": "Vevey",
+      "canton": "Vaud",
+      "employees": 24,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": null,
@@ -97,6 +117,7 @@
       "accessibility": 99,
       "bestPractices": 94,
       "seo": 90,
+      "ecoIndex": 27,
       "logo": "logos/logo-07.svg"
     },
     {
@@ -104,6 +125,8 @@
       "name": "Collectif Safran",
       "website": "https://example.com/",
       "city": "Montreux",
+      "canton": "Vaud",
+      "employees": 3,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": null,
@@ -111,6 +134,7 @@
       "accessibility": 63,
       "bestPractices": 87,
       "seo": 81,
+      "ecoIndex": 44,
       "logo": "logos/logo-17.svg"
     },
     {
@@ -118,6 +142,8 @@
       "name": "Encre & Octets",
       "website": "https://example.com/",
       "city": "Lausanne",
+      "canton": "Vaud",
+      "employees": 15,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -125,6 +151,7 @@
       "accessibility": 89,
       "bestPractices": 93,
       "seo": 78,
+      "ecoIndex": 36,
       "logo": "logos/logo-20.svg"
     },
     {
@@ -132,6 +159,8 @@
       "name": "Fabrique Ondine",
       "website": "https://example.com/",
       "city": "Fribourg",
+      "canton": "Fribourg",
+      "employees": 4,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": "https://example.com/facebook",
@@ -139,6 +168,7 @@
       "accessibility": 99,
       "bestPractices": 61,
       "seo": 88,
+      "ecoIndex": 38,
       "logo": "logos/logo-04.svg"
     },
     {
@@ -146,6 +176,8 @@
       "name": "Hublot Digital",
       "website": "https://example.com/",
       "city": "Nyon",
+      "canton": "Vaud",
+      "employees": 4,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": null,
@@ -153,6 +185,7 @@
       "accessibility": 94,
       "bestPractices": 97,
       "seo": 90,
+      "ecoIndex": 40,
       "logo": "logos/logo-24.svg"
     },
     {
@@ -160,6 +193,8 @@
       "name": "Kiosque Boréal",
       "website": "https://example.com/",
       "city": "Bienne",
+      "canton": "Berne",
+      "employees": 15,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -167,6 +202,7 @@
       "accessibility": 97,
       "bestPractices": 85,
       "seo": 71,
+      "ecoIndex": 20,
       "logo": "logos/logo-03.svg"
     },
     {
@@ -174,6 +210,8 @@
       "name": "Le Phare Numérique",
       "website": "https://example.com/",
       "city": "Yverdon-les-Bains",
+      "canton": "Vaud",
+      "employees": 35,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": null,
@@ -181,6 +219,7 @@
       "accessibility": 76,
       "bestPractices": 67,
       "seo": 72,
+      "ecoIndex": 48,
       "logo": "logos/logo-21.svg"
     },
     {
@@ -188,6 +227,8 @@
       "name": "Les Clics du Lac",
       "website": "https://example.com/",
       "city": "Vevey",
+      "canton": "Vaud",
+      "employees": 8,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": "https://example.com/facebook",
@@ -195,6 +236,7 @@
       "accessibility": 100,
       "bestPractices": 89,
       "seo": 88,
+      "ecoIndex": 62,
       "logo": "logos/logo-14.svg"
     },
     {
@@ -202,6 +244,8 @@
       "name": "Maison Tilleul",
       "website": "https://example.com/",
       "city": "Nyon",
+      "canton": "Vaud",
+      "employees": null,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -209,6 +253,7 @@
       "accessibility": 64,
       "bestPractices": 93,
       "seo": 97,
+      "ecoIndex": 51,
       "logo": "logos/logo-05.svg"
     },
     {
@@ -216,6 +261,8 @@
       "name": "Mosaïque Nord",
       "website": "https://example.com/",
       "city": "Bienne",
+      "canton": "Berne",
+      "employees": 35,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -223,6 +270,7 @@
       "accessibility": 62,
       "bestPractices": 89,
       "seo": 96,
+      "ecoIndex": 33,
       "logo": "logos/logo-22.svg"
     },
     {
@@ -230,6 +278,8 @@
       "name": "Nuage Carré",
       "website": "https://example.com/",
       "city": "Sion",
+      "canton": "Valais",
+      "employees": 35,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": null,
@@ -237,6 +287,7 @@
       "accessibility": 82,
       "bestPractices": 87,
       "seo": 88,
+      "ecoIndex": 67,
       "logo": "logos/logo-09.svg"
     },
     {
@@ -244,6 +295,8 @@
       "name": "Octet Sauvage",
       "website": "https://example.com/",
       "city": "Martigny",
+      "canton": "Valais",
+      "employees": 15,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": "https://example.com/facebook",
@@ -251,6 +304,7 @@
       "accessibility": 79,
       "bestPractices": 88,
       "seo": 92,
+      "ecoIndex": 20,
       "logo": "logos/logo-15.svg"
     },
     {
@@ -258,6 +312,8 @@
       "name": "Pixel & Gentiane",
       "website": "https://example.com/",
       "city": "Genève",
+      "canton": "Genève",
+      "employees": 8,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -265,6 +321,7 @@
       "accessibility": 69,
       "bestPractices": 94,
       "seo": 79,
+      "ecoIndex": 61,
       "logo": "logos/logo-06.svg"
     },
     {
@@ -272,6 +329,8 @@
       "name": "Quai des Signes",
       "website": "https://example.com/",
       "city": "Delémont",
+      "canton": "Jura",
+      "employees": 24,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": "https://example.com/facebook",
@@ -279,6 +338,7 @@
       "accessibility": 72,
       "bestPractices": 79,
       "seo": 74,
+      "ecoIndex": 53,
       "logo": "logos/logo-12.svg"
     },
     {
@@ -286,6 +346,8 @@
       "name": "Signal Jura",
       "website": "https://example.com/",
       "city": "Neuchâtel",
+      "canton": "Neuchâtel",
+      "employees": 9,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -293,6 +355,7 @@
       "accessibility": 75,
       "bestPractices": 76,
       "seo": 74,
+      "ecoIndex": 30,
       "logo": "logos/logo-18.svg"
     },
     {
@@ -300,6 +363,8 @@
       "name": "Studio Contrepoint",
       "website": "https://example.com/",
       "city": "Neuchâtel",
+      "canton": "Neuchâtel",
+      "employees": 6,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": null,
@@ -307,6 +372,7 @@
       "accessibility": 90,
       "bestPractices": 76,
       "seo": 89,
+      "ecoIndex": 59,
       "logo": "logos/logo-11.svg"
     },
     {
@@ -314,6 +380,8 @@
       "name": "Studio Pivoine",
       "website": "https://example.com/",
       "city": "Yverdon-les-Bains",
+      "canton": "Vaud",
+      "employees": 4,
       "linkedin": "https://example.com/linkedin",
       "instagram": "https://example.com/instagram",
       "facebook": "https://example.com/facebook",
@@ -321,6 +389,7 @@
       "accessibility": 75,
       "bestPractices": 60,
       "seo": 72,
+      "ecoIndex": 74,
       "logo": "logos/logo-02.svg"
     },
     {
@@ -328,6 +397,8 @@
       "name": "Trait d'Alpage",
       "website": "https://example.com/",
       "city": "Genève",
+      "canton": "Genève",
+      "employees": 9,
       "linkedin": "https://example.com/linkedin",
       "instagram": null,
       "facebook": "https://example.com/facebook",
@@ -335,6 +406,7 @@
       "accessibility": 97,
       "bestPractices": 94,
       "seo": 95,
+      "ecoIndex": 35,
       "logo": "logos/logo-13.svg"
     }
   ]
