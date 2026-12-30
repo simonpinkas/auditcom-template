@@ -72,7 +72,8 @@ Placez un `<template>` dans un élément `data-list="agencies"`. Son contenu est
 | `{{employees}}` | nombre d'employé·e·s |
 | `{{logo}}` | adresse du logo, pour `<img src="{{logo}}" alt="">` |
 | `{{website}}` | site web |
-| `{{linkedin}}`, `{{instagram}}`, `{{facebook}}` | réseaux sociaux |
+| `{{linkedin}}`, `{{instagram}}`, `{{facebook}}`, `{{tiktok}}` | réseaux sociaux |
+| `{{aiServices}}` | services d'accompagnement IA : « Oui » ou « Non » |
 | `{{performance}}`, `{{accessibility}}`, `{{bestPractices}}`, `{{seo}}` | scores Lighthouse, de 0 à 100 |
 | `{{ecoIndex}}` | EcoIndex, de 0 à 100 : plus c'est haut, mieux c'est |
 | `{{rank}}` | position dans la liste : 1, 2, 3… |
@@ -84,6 +85,7 @@ Placez un `<template>` dans un élément `data-list="agencies"`. Son contenu est
 <ul data-list="agencies" data-sort="name">                       <!-- de A à Z -->
 <ul data-list="agencies" data-filter="city=Lausanne">            <!-- seulement Lausanne -->
 <ul data-list="agencies" data-filter="canton=Vaud">              <!-- seulement le canton de Vaud -->
+<ul data-list="agencies" data-filter="aiServices=Oui">           <!-- seulement celles qui proposent des services IA -->
 ```
 
 Le signe `-` inverse l'ordre.
